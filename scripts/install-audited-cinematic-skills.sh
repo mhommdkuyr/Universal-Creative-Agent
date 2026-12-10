@@ -14,7 +14,7 @@ node -e 'const major=Number(process.versions.node.split(".")[0]); if (major < 18
 install_skill() {
   local repo="$1" skill="$2"
   printf '\n==> Installing %s from %s\n' "$skill" "$repo"
-  npx --yes skills add "$repo" --skill "$skill"
+  npx --yes skills add "$repo" --skill "$skill" --agent codex --copy --no-telemetry -y
 }
 
 install_skill "eternityspring/shuohao-skills" "character-refs"
