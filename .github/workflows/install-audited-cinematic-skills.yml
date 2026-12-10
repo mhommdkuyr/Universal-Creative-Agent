@@ -1,0 +1,111 @@
+name: Install audited cinematic skills
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.20.0'
+
+      - name: Check installer syntax
+        run: |
+          node --version
+          npm --version
+          bash -n scripts/install-audited-cinematic-skills.sh
+
+      - name: Install five audited skills for Codex
+        shell: bash
+        run: |
+          set -o pipefail
+          bash scripts/install-audited-cinematic-skills.sh 2>&1 | tee install.log
+
+      - name: Preserve third-party license notices
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .skill-licenses
+          curl -fLsS https://raw.githubusercontent.com/eternityspring/shuohao-skills/main/LICENSE -o .skill-licenses/shuohao-character-refs-LICENSE
+          curl -fLsS https://raw.githubusercontent.com/eternityspring/shuohao-skills/main/NOTICE -o .skill-licenses/shuohao-character-refs-NOTICE
+          curl -fLsS https://raw.githubusercontent.com/LottieFiles/motion-design-skill/main/LICENSE -o .skill-licenses/lottiefiles-motion-design-LICENSE
+          curl -fLsS https://raw.githubusercontent.com/heygen-com/hyperframes/main/LICENSE -o .skill-licenses/hyperframes-LICENSE
+          curl -fLsS https://raw.githubusercontent.com/Moh4696/cinematic-skill/main/LICENSE -o .skill-licenses/cinematic-film-LICENSE
+          cat > .skill-licenses/THIRD_PARTY_SKILL_NOTICES.md <<'EOF'
+          # Third-party skill notices
+
+          - Shuohao character-refs: Apache-2.0; see LICENSE and NOTICE.
+          - LottieFiles motion-design: MIT; see LICENSE.
+          - HyperFrames: Apache-2.0; covers hyperframes and remotion-to-hyperframes skills; see LICENSE.
+          - Moh4696 cinematic-film: MIT; see LICENSE.
+
+          Skill sources and exact paths are documented in
+          skills/anime-film-production/references/external-skill-sources.md.
+          EOF
+
+      - name: Verify installed skills and create report
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const root = '.agents/skills';
+          const expected = [
+            'character-refs',
+            'motion-design',
+            'hyperframes',
+            'remotion-to-hyperframes',
+            'cinematic-film',
+          ];
+          const found = [];
+          function walk(dir) {
+            if (!fs.existsSync(dir)) return;
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) walk(full);
+              else if (entry.name === 'SKILL.md') {
+                const body = fs.readFileSync(full, 'utf8');
+                const match = body.match(/^name:\s*["']?([^\r\n"']+)/m);
+                if (match) found.push({ name: match[1].trim(), file: full });
+              }
+            }
+          }
+          walk(root);
+          const names = new Set(found.map(x => x.name));
+          const missing = expected.filter(x => !names.has(x));
+          const report = {
+            verified_at: new Date().toISOString(),
+            node: process.version,
+            expected,
+            installed: found,
+            missing,
+            result: missing.length ? 'failed' : 'success'
+          };
+          fs.writeFileSync('cinematic-skills-install-report.json', JSON.stringify(report, null, 2));
+          console.log(JSON.stringify(report, null, 2));
+          if (missing.length) process.exit(1);
+          NODE
+
+      - name: Upload installed skills and audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audited-cinematic-skills
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            .agents/skills/
+            .skill-licenses/
+            skills-lock.json
+            install.log
+            cinematic-skills-install-report.json
