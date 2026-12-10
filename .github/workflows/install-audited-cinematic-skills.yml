@@ -70,7 +70,7 @@ jobs:
               if (entry.isDirectory()) walk(full);
               else if (entry.name === 'SKILL.md') {
                 const body = fs.readFileSync(full, 'utf8');
-                const match = body.match(/^name:\\s*["']?([^\\r\\n"']+)/m);
+                const match = body.match(/^name:\s*["']?([^\r\n"']+)/m);
                 if (match) found.push({ name: match[1].trim(), file: full });
               }
             }
@@ -92,6 +92,9 @@ jobs:
           console.log(JSON.stringify(report, null, 2));
           if (missing.length || activeFlagged.length) process.exit(1);
           NODE
+
+      - name: Run character reference skill self-test
+        run: node .agents/skills/character-refs/scripts/selftest.mjs
 
       - name: Commit verified skills into the repository
         shell: bash
