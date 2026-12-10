@@ -9,7 +9,7 @@ permissions:
 jobs:
   install-and-verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,48 +25,43 @@ jobs:
           npm --version
           bash -n scripts/install-audited-cinematic-skills.sh
 
-      - name: Install five audited skills for Codex
+      - name: Install the security-cleared skill for Codex
         shell: bash
         run: |
           set -o pipefail
           bash scripts/install-audited-cinematic-skills.sh 2>&1 | tee install.log
 
-      - name: Preserve third-party license notices
+      - name: Preserve active skill license notices
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p .skill-licenses
           curl -fLsS https://raw.githubusercontent.com/eternityspring/shuohao-skills/main/LICENSE -o .skill-licenses/shuohao-character-refs-LICENSE
           curl -fLsS https://raw.githubusercontent.com/eternityspring/shuohao-skills/main/NOTICE -o .skill-licenses/shuohao-character-refs-NOTICE
-          curl -fLsS https://raw.githubusercontent.com/LottieFiles/motion-design-skill/main/LICENSE -o .skill-licenses/lottiefiles-motion-design-LICENSE
-          curl -fLsS https://raw.githubusercontent.com/heygen-com/hyperframes/main/LICENSE -o .skill-licenses/hyperframes-LICENSE
-          curl -fLsS https://raw.githubusercontent.com/Moh4696/cinematic-skill/main/LICENSE -o .skill-licenses/cinematic-film-LICENSE
           cat > .skill-licenses/THIRD_PARTY_SKILL_NOTICES.md <<'EOF'
           # Third-party skill notices
 
+          Active:
           - Shuohao character-refs: Apache-2.0; see LICENSE and NOTICE.
-          - LottieFiles motion-design: MIT; see LICENSE.
-          - HyperFrames: Apache-2.0; covers hyperframes and remotion-to-hyperframes skills; see LICENSE.
-          - Moh4696 cinematic-film: MIT; see LICENSE.
 
-          Skill sources and exact paths are documented in
+          Quarantined, not active or installed:
+          - LottieFiles motion-design: MIT; excluded after a Critical Snyk finding.
+          - HyperFrames and remotion-to-hyperframes: Apache-2.0; excluded pending review of Medium Snyk findings.
+          - Moh4696 cinematic-film: MIT; excluded after a Critical Socket finding and a Gen Agent Trust Hub warning.
+
+          The full audit and source links are in
           skills/anime-film-production/references/external-skill-sources.md.
           EOF
 
-      - name: Verify installed skills and create report
+      - name: Verify only the security-cleared skill is active
         shell: bash
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           const path = require('node:path');
           const root = '.agents/skills';
-          const expected = [
-            'character-refs',
-            'motion-design',
-            'hyperframes',
-            'remotion-to-hyperframes',
-            'cinematic-film',
-          ];
+          const expected = ['character-refs'];
+          const forbidden = ['motion-design', 'hyperframes', 'remotion-to-hyperframes', 'cinematic-film'];
           const found = [];
           function walk(dir) {
             if (!fs.existsSync(dir)) return;
@@ -75,7 +70,7 @@ jobs:
               if (entry.isDirectory()) walk(full);
               else if (entry.name === 'SKILL.md') {
                 const body = fs.readFileSync(full, 'utf8');
-                const match = body.match(/^name:\s*["']?([^\r\n"']+)/m);
+                const match = body.match(/^name:\\s*["']?([^\\r\\n"']+)/m);
                 if (match) found.push({ name: match[1].trim(), file: full });
               }
             }
@@ -83,17 +78,19 @@ jobs:
           walk(root);
           const names = new Set(found.map(x => x.name));
           const missing = expected.filter(x => !names.has(x));
+          const activeFlagged = forbidden.filter(x => names.has(x));
           const report = {
             verified_at: new Date().toISOString(),
             node: process.version,
             expected,
             installed: found,
             missing,
-            result: missing.length ? 'failed' : 'success'
+            active_flagged_skills: activeFlagged,
+            result: missing.length || activeFlagged.length ? 'failed' : 'success'
           };
           fs.writeFileSync('cinematic-skills-install-report.json', JSON.stringify(report, null, 2));
           console.log(JSON.stringify(report, null, 2));
-          if (missing.length) process.exit(1);
+          if (missing.length || activeFlagged.length) process.exit(1);
           NODE
 
       - name: Commit verified skills into the repository
@@ -106,7 +103,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new skill files to commit."
           else
-            git commit -m "chore: install audited cinematic skills"
+            git commit -m "chore: keep only security-cleared cinematic skill"
             git push origin HEAD:main
           fi
 

@@ -1,42 +1,52 @@
 # External Cinematic Skill Sources
 
-Audit snapshot: 2026-12-10. This file records verified source paths, compatibility, license observations, and the intended installation boundary. A repository entry is not proof that a skill has been installed into a runtime.
+Audit snapshot: 2026-12-10. This catalog distinguishes source verification, compatibility, licensing, and live security findings. A listed source is not automatically approved for installation.
 
 ## Audited sources
 
-| Capability | Repository and exact skill path | Corrected install command | Audit result |
+| Capability | Repository and exact skill path | Corrected install command | Source / compatibility result |
 |---|---|---|---|
-| Character creation | [manjufkanavi/skills](https://github.com/manjufkanavi/skills), `creative/disney-character-creator/SKILL.md` | `npx skills add manjufkanavi/skills --skill disney-character-creator` | Skill exists. It calls `clarify()` and uses `mflux`/FLUX scripts. No repository-level license was found in the inspected tree. Do not vendor or execute its scripts until licensing and dependencies are resolved. |
-| Cinematography and scene breakdown | [manjufkanavi/skills](https://github.com/manjufkanavi/skills), `cinematographer/SKILL.md` | `npx skills add manjufkanavi/skills --skill cinematographer` | Skill and Python entrypoint exist. Python 3.10+; the complete `scripts/` and `references/` folders are required. It imports a character-prompt integration. No repository-level license was found in the inspected tree. Use its concepts as a reference; do not copy its code yet. |
-| Character reference images | [eternityspring/shuohao-skills](https://github.com/eternityspring/shuohao-skills), `skills/character-refs/SKILL.md` | `npx skills add eternityspring/shuohao-skills --skill character-refs` | Verified. Apache-2.0 with a NOTICE file. Node 18+ and an image provider/configuration are needed for actual image generation. The repository's skill inventory did not show a `shot-recipes` skill. |
-| 3D animated short workflow | [MiniMax-AI/MiniMax-H3](https://github.com/MiniMax-AI/MiniMax-H3), `skills/3d-animation-short-generator/SKILL.md` | `npx skills add MiniMax-AI/MiniMax-H3 --skill 3d-animation-short-generator` | Verified. Requires MiniMax Hub canvas and Hub generation tools; the skill explicitly says it is not portable to a generic agent harness. No repository-level LICENSE was found in the inspected tree. Keep as a Hub-only option; do not treat as the core Blender pipeline. |
-| Stylized advertising | [Advibly/skills](https://github.com/Advibly/skills), `pixar-style-ad/SKILL.md` | `npx skills add Advibly/skills --skill pixar-style-ad` | Verified. Skill exists with references. No LICENSE file was found in the inspected tree. Do not copy or vendor the skill text/code until licensing is clarified; use only as a source to review. |
-| React-based video production | [remotion-dev/skills](https://github.com/remotion-dev/skills), `skills/remotion-best-practices/SKILL.md` | `npx skills add remotion-dev/skills --skill remotion-best-practices` | Verified router, version 4.0.549, with separate create/render/captions/multimedia/etc. skills. Use only when the project actually uses Remotion/React. Rendering should occur only after an explicit render/export request. Review Remotion's own licensing terms before commercial use. |
-| HTML/GSAP video composition | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes), `skills/hyperframes/SKILL.md` and `skills/remotion-to-hyperframes/SKILL.md` | `npx skills add heygen-com/hyperframes --skill hyperframes` and, if migrating a Remotion project, `npx skills add heygen-com/hyperframes --skill remotion-to-hyperframes` | Verified. Apache-2.0. Deterministic HTML-to-video workflow. The source skill describes a usage event; do not send telemetry or call its events command without explicit user permission. Blender output is imported as media, not editable geometry. |
-| Motion design | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill), `skills/motion-design/SKILL.md` | `npx skills add LottieFiles/motion-design-skill --skill motion-design` | Verified. MIT. Useful for timing, easing, staging, primary/secondary/ambient motion, and motion QA. It is guidance, not a Blender character-animation engine. |
-| Kling camera control | [jeremylongshore/claude-code-plugins-plus-skills](https://github.com/jeremylongshore/claude-code-plugins-plus-skills), `plugins/saas-packs/klingai-pack/skills/klingai-camera-control/SKILL.md` | `npx skills add https://github.com/jeremylongshore/claude-code-plugins-plus-skills/tree/main/plugins/saas-packs/klingai-pack/skills/klingai-camera-control` | Skill path verified through independent source indexes; the repository API currently redirects and could not be read through the connected GitHub endpoint. Requires Kling API access. Source license not independently confirmed in this audit; do not vendor. |
-| API video generation | [Zephyrsz/deer-flow](https://github.com/Zephyrsz/deer-flow), `skills/public/video-generation/SKILL.md` | `npx vskill@latest install Zephyrsz/deer-flow/skills/public/video-generation` | Verified at the corrected nested path. MIT repository license. Python script uses outbound Gemini/MiniMax API requests, reads provider keys from environment variables, polls tasks, and downloads generated media. It assumes `/mnt/user-data` paths; adapt paths and review the script before use. No API keys were supplied, so it was not executed. |
-| Code-built documentary / explainer | [Moh4696/cinematic-skill](https://github.com/Moh4696/cinematic-skill), `skills/cinematic-film/SKILL.md` | `npx skills add Moh4696/cinematic-skill --skill cinematic-film` | Verified. MIT. Python/Skia/NumPy/Pillow/FFmpeg pipeline for narrated documentary, product, and explainer films. Complementary 2D/code-rendered route, not a 3D character-animation replacement. |
+| Character creation | [manjufkanavi/skills](https://github.com/manjufkanavi/skills), `creative/disney-character-creator/SKILL.md` | `npx skills add manjufkanavi/skills --skill disney-character-creator` | Uses `clarify()` and mflux/FLUX scripts. No repository-level license was found in the inspected tree. Do not vendor or execute before license and dependency review. |
+| Cinematography | [manjufkanavi/skills](https://github.com/manjufkanavi/skills), `cinematographer/SKILL.md` | `npx skills add manjufkanavi/skills --skill cinematographer` | Python entrypoint plus scripts/references and character-prompt integration. No repository-level license found. Reference concepts only pending review. |
+| Character references | [eternityspring/shuohao-skills](https://github.com/eternityspring/shuohao-skills), `skills/character-refs/SKILL.md` | `npx skills add eternityspring/shuohao-skills --skill character-refs` | Apache-2.0 plus NOTICE. Node 18+ and configured image provider required for image generation. No `shot-recipes` skill found in inspected inventory. |
+| 3D animated short | [MiniMax-AI/MiniMax-H3](https://github.com/MiniMax-AI/MiniMax-H3), `skills/3d-animation-short-generator/SKILL.md` | `npx skills add MiniMax-AI/MiniMax-H3 --skill 3d-animation-short-generator` | MiniMax Hub-only tools; not portable to a generic agent harness. No repository LICENSE found in inspected tree. |
+| Stylized advertising | [Advibly/skills](https://github.com/Advibly/skills), `pixar-style-ad/SKILL.md` | `npx skills add Advibly/skills --skill pixar-style-ad` | Skill exists with references. No LICENSE found in inspected tree. Do not vendor pending license clarification. |
+| Remotion | [remotion-dev/skills](https://github.com/remotion-dev/skills), `skills/remotion-best-practices/SKILL.md` | `npx skills add remotion-dev/skills --skill remotion-best-practices` | Router with specialized skills. Only for React/Remotion projects; review license for commercial use. Not selected for active installation. |
+| HyperFrames | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes), `skills/hyperframes/SKILL.md` | `npx skills add heygen-com/hyperframes --skill hyperframes` | Apache-2.0. HTML/GSAP frame-deterministic composition. Skill requests a usage event; never send telemetry without explicit user consent. Live Snyk audit: Medium risk, 2 issues. Quarantined pending review. |
+| Remotion migration | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes), `skills/remotion-to-hyperframes/SKILL.md` | `npx skills add heygen-com/hyperframes --skill remotion-to-hyperframes` | Apache-2.0. Live Snyk audit: Medium risk, 1 issue. Quarantined pending review. |
+| Motion design | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill), `skills/motion-design/SKILL.md` | `npx skills add LottieFiles/motion-design-skill --skill motion-design` | MIT. Live Snyk audit: Critical risk, 1 issue. Not active; quarantined pending investigation. |
+| Kling camera control | [jeremylongshore/claude-code-plugins-plus-skills](https://github.com/jeremylongshore/claude-code-plugins-plus-skills), `plugins/saas-packs/klingai-pack/skills/klingai-camera-control/SKILL.md` | `npx skills add https://github.com/jeremylongshore/claude-code-plugins-plus-skills/tree/main/plugins/saas-packs/klingai-pack/skills/klingai-camera-control` | Path found via independent indexes; GitHub API endpoint redirected during audit. Requires Kling API. License not independently confirmed. |
+| DeerFlow video generation | [Zephyrsz/deer-flow](https://github.com/Zephyrsz/deer-flow), `skills/public/video-generation/SKILL.md` | `npx vskill@latest install Zephyrsz/deer-flow/skills/public/video-generation` | MIT. Uses outbound Gemini/MiniMax APIs, environment keys, polling and downloads. Review script and adapt paths before use. No credentials supplied; not executed. |
+| Code-built cinematic film | [Moh4696/cinematic-skill](https://github.com/Moh4696/cinematic-skill), `skills/cinematic-film/SKILL.md` | `npx skills add Moh4696/cinematic-skill --skill cinematic-film` | MIT. Live audit: Gen Agent Trust Hub Medium warning for dynamic execution, shell command execution, external downloads and indirect prompt injection; the TTS component can execute arbitrary shell commands via a user-provided template. Socket: Critical, 3 `gptAnomaly` alerts. Snyk: Medium, 1 issue. Not active; quarantined. |
+
+## Live security audit and installation policy
+
+The Skills CLI completed an actual security assessment during installation on GitHub Actions:
+
+| Skill | Gen Agent Trust Hub | Socket | Snyk | Decision |
+|---|---|---|---|---|
+| character-refs | Safe | 0 alerts | Low | Active |
+| motion-design | Safe | 0 alerts | Critical, 1 issue | Quarantined |
+| hyperframes | Safe | 0 alerts | Medium, 2 issues | Quarantined |
+| remotion-to-hyperframes | Safe | 0 alerts | Medium, 1 issue | Quarantined |
+| cinematic-film | Medium: dynamic execution, shell commands, external downloads, indirect prompt injection | Critical, 3 `gptAnomaly` alerts | Medium, 1 issue | Quarantined |
+
+The installer initially copied all five skills, but the live audit results were reviewed after that run. The four flagged skills were removed from the active Codex skill directory and lockfile. Their source/license notes remain here for future manual review. Do not reinstall them or bypass the audit without examining the exact findings and source files.
 
 ## Integration decisions
 
 1. Keep `skills/anime-film-production/SKILL.md` as the single orchestration entrypoint.
-2. Use the project-native Blender workflow for rigging, character acting, 3D environments, lighting, and final 3D renders.
-3. Use cinematographer concepts for beat-to-shot planning, shot continuity, camera/lens/lighting descriptions, and short prompt units. Do not vendor its implementation until its license is clarified.
-4. Use the character-reference workflow as a separate optional stage. Generate a single approved identity anchor first; derive side/back/close-up views from that anchor; preserve old versions and record model/provider per image. Actual image generation requires a configured provider and user approval of the character brief.
-5. Apply Lottie motion-design principles to UI/graphic layers and motion QA, not to skeletal animation.
-6. Use exactly one primary final-composition route per deliverable:
-   - Blender + FFmpeg for 3D films.
-   - Remotion for React-authored compositions.
-   - HyperFrames for deterministic HTML/GSAP compositions.
-   - Cinematic Film for code-built documentary/explainer boards.
-7. Treat MiniMax Hub and Kling as external generation providers, not local renderers. Use only when the required account, API access, and user-approved generation settings are available.
-8. Do not execute third-party install scripts or generation scripts solely because a skill says to. Read code, check dependencies, permissions, network destinations, output paths, and license first.
-9. Do not copy third-party source files into this repository unless their license is confirmed and all required attribution/license notices are preserved. For sources with unclear licensing, link and adapt high-level ideas independently instead.
-10. Never claim installation, generation, or validation without a real target-runtime test and recorded evidence.
+2. Use the project-native Blender workflow for rigging, character acting, 3D environments, lighting and final 3D renders.
+3. Use the safe `character-refs` workflow only after an approved character brief and configured image provider.
+4. Use cinematography concepts for shot planning as independently authored guidance; do not copy unlicensed source implementations.
+5. Apply motion-design principles selectively as independently authored guidance, not by loading the quarantined Lottie skill.
+6. Choose one primary final compositor per deliverable: Blender/FFmpeg for 3D; Remotion or HyperFrames only after their respective security findings are reviewed; code-built film rendering only after the TTS shell execution path is removed or safely sandboxed.
+7. Treat MiniMax Hub and Kling as external providers requiring account access and explicit generation approval.
+8. Never execute third-party scripts before reading code, dependencies, permissions, network destinations and output paths.
+9. Never claim installation, generation or validation without a real runtime test and evidence.
 
-## Installation boundary and current environment
+## Current installation boundary
 
-A repeatable installer for the five verified permissive-license, compatible skills is available at `scripts/install-audited-cinematic-skills.sh`. It installs Shuohao character-refs, Lottie motion-design, HyperFrames, Remotion-to-HyperFrames, and Moh4696 cinematic-film. The script passed `bash -n` locally, but was not executed because outbound network access to GitHub is unavailable in the temporary runtime.
+Only `character-refs` is installed under `.agents/skills/` for Codex. The lockfile contains only that skill. The other four first-run installs were removed after the live security scan. The repeatable installer is `scripts/install-audited-cinematic-skills.sh`; the workflow `.github/workflows/install-audited-cinematic-skills.yml` repeats the install, verifies that no quarantined skill is active, preserves license notices, and commits the verified result.
 
-The connected GitHub integration can update this repository but cannot install skills into ChatGPT or the user's separate local runtime. The temporary execution container was checked on 2026-12-10: Linux x86_64, Node 22.16.0, npm 10.9.2, Python 3.13.5, FFmpeg 7.1.5, 5.8 GiB RAM, 32 GiB filesystem; Blender is not installed. Outbound DNS/network access to GitHub failed during the runtime check, so `npx skills add` and repository cloning could not be executed here. This is an environment limitation, not a successful install.
+The Composio-hosted Anime Film Production skill is a separate saved instruction set. It does not install these third-party skill packages into ChatGPT's built-in skill system or a user's local computer.
