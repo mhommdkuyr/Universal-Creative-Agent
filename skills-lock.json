@@ -1,0 +1,45 @@
+{
+  "skills": {
+    "character-refs": {
+      "commit": "53a3cc91143840576ce23df4343dd053ca95321a",
+      "computedHash": "19e9cb4c48e3925efa364f0f6027ca87ee747456f456b30f2f3edfe359023933",
+      "installMode": "copy",
+      "skillPath": "skills/character-refs/SKILL.md",
+      "source": "eternityspring/shuohao-skills",
+      "sourceType": "github"
+    },
+    "cinematic-film": {
+      "commit": "bf435561c6203f90f971300efe952b68b5ec3417",
+      "computedHash": "ad5ded9df61592cd0952633c08e912a2b34eeba78415cf67c33037922619e146",
+      "installMode": "copy",
+      "skillPath": "skills/cinematic-film/SKILL.md",
+      "source": "Moh4696/cinematic-skill",
+      "sourceType": "github"
+    },
+    "hyperframes": {
+      "commit": "d6a660c2b01829492a83ee71286df50496c81daa",
+      "computedHash": "e5b9bd3631a37f99e2b21f4daee95e1e4cc3988697aa5b356d4d956e460301a3",
+      "installMode": "copy",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "motion-design": {
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "computedHash": "be5bc38a720ec04b0c78ebf33b30e2bc8fde2d0cb3c5d4f37d383059d341802f",
+      "installMode": "copy",
+      "skillPath": "skills/motion-design/SKILL.md",
+      "source": "LottieFiles/motion-design-skill",
+      "sourceType": "github"
+    },
+    "remotion-to-hyperframes": {
+      "commit": "d6a660c2b01829492a83ee71286df50496c81daa",
+      "computedHash": "ea21b96d1a9a033f89585f2c4d01506f35aab91768e49c9c6b704a6eee972777",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-to-hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
