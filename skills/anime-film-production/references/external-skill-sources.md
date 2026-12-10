@@ -37,4 +37,6 @@ Audit snapshot: 2026-12-10. This file records verified source paths, compatibili
 
 ## Installation boundary and current environment
 
+A repeatable installer for the five verified permissive-license, compatible skills is available at `scripts/install-audited-cinematic-skills.sh`. It installs Shuohao character-refs, Lottie motion-design, HyperFrames, Remotion-to-HyperFrames, and Moh4696 cinematic-film. The script passed `bash -n` locally, but was not executed because outbound network access to GitHub is unavailable in the temporary runtime.
+
 The connected GitHub integration can update this repository but cannot install skills into ChatGPT or the user's separate local runtime. The temporary execution container was checked on 2026-12-10: Linux x86_64, Node 22.16.0, npm 10.9.2, Python 3.13.5, FFmpeg 7.1.5, 5.8 GiB RAM, 32 GiB filesystem; Blender is not installed. Outbound DNS/network access to GitHub failed during the runtime check, so `npx skills add` and repository cloning could not be executed here. This is an environment limitation, not a successful install.
